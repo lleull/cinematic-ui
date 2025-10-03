@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Kings&family=Marcellus&family=Modern+Antiqua&family=Quintessential&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Kings&family=Marcellus&family=Modern+Antiqua&family=Quintessential&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+html,
+body,
+#root {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: black;
+  height: 100%;
+  overflow: hidden; /* Prevent scrolling */
+}
+.roboto-regular {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+.roboto-bold {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+body {
+  margin: 0;
+  padding: 0;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Remove any potential scroll bars */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Particle animation */
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-6px) translateX(2px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.animate-floatParticle {
+  animation-name: floatParticle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+/* Falling and reversing particle animation */
+@keyframes fallParticle {
+  0% {
+    transform: translateY(-20vh);
+  }
+  100% {
+    transform: translateY(20vh);
+  }
+}
+
+/* Smooth slide-in from top for page backgrounds */
+@keyframes slideDownIn {
+  0% {
+    transform: translateY(-12%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideDownIn {
+  animation-name: slideDownIn;
+  animation-duration: 0.9s;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.animate-fallParticle {
+  animation-name: fallParticle;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+
+/* Strong emerald text shadow for titles and descriptions */
+.text-shadow-emerald-strong {
+  text-shadow: 0 0 6px rgba(16, 185, 129, 0.8), 0 0 14px rgba(16, 185, 129, 0.6),
+    0 0 22px rgba(16, 185, 129, 0.5);
+}
+
+/* Font classes */
+.marcellus-regular {
+  font-family: "Marcellus", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.quintessential-regular {
+  font-family: "Quintessential", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.kings-regular {
+  font-family: "Kings", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.modern-antiqua-regular {
+  font-family: "Modern Antiqua", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Octagon shape utility for controls */
+.octagon {
+  clip-path: polygon(
+    50% 0%,
+    83% 12%,
+    100% 43%,
+    94% 78%,
+    68% 100%,
+    32% 100%,
+    6% 78%,
+    0% 43%,
+    17% 12%
+  );
+  background: rgba(16, 185, 129, 0.08);
+}
+.whiteoctagon {
+  clip-path: polygon(
+    50% 0%,
+    85% 10%,
+    /* Adjusted */ 102% 40%,
+    /* Adjusted */ 96% 80%,
+    /* Adjusted */ 70% 102%,
+    /* Adjusted */ 30% 102%,
+    /* Adjusted */ 4% 80%,
+    /* Adjusted */ -2% 40%,
+    /* Adjusted */ 15% 10% /* Adjusted */
+  );
+  background: white;
+}
+/* Notched card decoration using layered gradients */
+.card-notch {
+  position: relative;
+  isolation: isolate;
+}
+.card-notch:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+        circle at 16px 16px,
+        transparent 12px,
+        rgba(16, 185, 129, 0.35) 12.2px
+      )
+      top left,
+    radial-gradient(
+        circle at calc(100% - 16px) 16px,
+        transparent 12px,
+        rgba(16, 185, 129, 0.35) 12.2px
+      )
+      top right,
+    radial-gradient(
+        circle at 16px calc(100% - 16px),
+        transparent 12px,
+        rgba(16, 185, 129, 0.35) 12.2px
+      )
+      bottom left,
+    radial-gradient(
+        circle at calc(100% - 16px) calc(100% - 16px),
+        transparent 12px,
+        rgba(16, 185, 129, 0.35) 12.2px
+      )
+      bottom right;
+  background-size: 50% 50%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Additional utility for full-screen containers */
+.full-screen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Prevent any element from causing overflow */
+.prevent-overflow {
+  overflow: hidden;
+}

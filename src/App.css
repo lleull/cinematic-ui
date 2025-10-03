@@ -1,0 +1,64 @@
+
+.animation-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animation-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 180px;
+}
+
+.corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  color: var(--color-corner);
+}
+
+.corner.top-left {
+  top: -8px;
+  left: -8px;
+}
+
+.corner.top-right {
+  top: -8px;
+  right: -8px;
+  transform: rotate(90deg);
+}
+
+.corner.bottom-left {
+  bottom: -8px;
+  left: -8px;
+  transform: rotate(-90deg);
+}
+
+.corner.bottom-right {
+  bottom: -8px;
+  right: -8px;
+  transform: rotate(180deg);
+}
+
+:root {
+  --color-accent: green;
+}
+
+[data-theme="light"] {
+  --color-primary: #2a2a2a;
+  --color-secondary: rgba(42, 42, 42, 0.6);
+  --color-tertiary: rgba(42, 42, 42, 0.3);
+  --color-accent: #000000;
+  --color-background: #e8e8e8;
+  --color-surface: #e8e8e8;
+  --color-border: rgba(42, 42, 42, 0.1);
+  --color-corner: rgba(42, 42, 42, 0.08);
+}
